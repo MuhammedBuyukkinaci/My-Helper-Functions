@@ -3146,7 +3146,7 @@ cur.execute("SELECT TOP :top_limit * FROM table where department = :department",
 81) Don't prefer to use singleton and object pool design patterns in Python.
 
 
-82) Dataclasses don't need constructor but needs types of constructor parameters. In VehicleWithDataclass, we didn't create a constructor but specified constructor parameters in class like `name: str`. The decorator of VehicleWithDataclass can be passed with different parameters like frozen & order. **frozen = True** makes the instance unchangable and read only and order provides comparing different instances. **frozen = True** doesn’t protect against mutation of mutable objects inside. Dataclasses don't need dunder str method. Dataclass is data oriented and regular classes are behavior oriented. Dataclasses remove boilerplate codes of regular classes by not defining __repr__ and other methods. There might be any custom value in factory_list parameter of field function. As of Python 3.10, dataclass decorator has a parameter called kw_only and it prevens the code from defining an instance of class via arguments. It is obligatory to use keyword arguments to create a new instance. As of Python 3.10, dataclass decorator has an argument called match_args. Regular classes use \**__dict__** method to access instance variables. As of Python 3.10, dataclass decorator has an argument named slots. When slots = True, we can access the data of dataclass fast compared to \__dict__ method. One of the cons of slots is that they break in the case of multiple inheritance. Dataclasses also support validations via `__post_init__` method, however this is carried out after the creation of the object; not in the phase of creating object. Use -- parameter for primitive type(immutable) attributes such as int, str, tuple in dataclasses.field(default=). Use **default_factory** parameter for mutable attributes such as list, dict, set in dataclasses.field(default_factory=). default and default_factory can't be used together. Pydantic also has `from pydantic.dataclasses import dataclass`. There are some differences between pydantic's dataclasses and `from pydantic import BaseModel`.BaseModel has more features than dataclasses in pydantic. Let's assume we want to set the datetime of the creation time in a dataclass object. We should use field default_factory with custom function rather than setting the datetime_field to function name directly.
+82) Dataclasses don't need constructor but needs types of constructor parameters. In VehicleWithDataclass, we didn't create a constructor but specified constructor parameters in class like `name: str`. The decorator of VehicleWithDataclass can be passed with different parameters like frozen & order. **frozen = True** makes the instance unchangable and read only and order provides comparing different instances. **frozen = True** doesn’t protect against mutation of mutable objects inside. Dataclasses don't need dunder str method. Dataclass is data oriented and regular classes are behavior oriented. Dataclasses remove boilerplate codes of regular classes by not defining __repr__ and other methods. There might be any custom value in factory_list parameter of field function. As of Python 3.10, dataclass decorator has a parameter called kw_only and it prevents the code from defining an instance of class via arguments. It is obligatory to use keyword arguments to create a new instance when `kw_only=True`. As of Python 3.10, dataclass decorator has an argument called match_args. Regular classes use \**__dict__** method to access instance variables. As of Python 3.10, dataclass decorator has an argument named slots. When slots = True, we can access the data of dataclass fast compared to \__dict__ method. One of the cons of slots is that they break in the case of multiple inheritance. Dataclasses also support validations via `__post_init__` method, however this is carried out after the creation of the object; not in the phase of creating object. Use -- parameter for primitive type(immutable) attributes such as int, str, tuple in dataclasses.field(default=). Use **default_factory** parameter for mutable attributes such as list, dict, set in dataclasses.field(default_factory=). default and default_factory can't be used together. Pydantic also has `from pydantic.dataclasses import dataclass`. There are some differences between pydantic's dataclasses and `from pydantic import BaseModel`.BaseModel has more features than dataclasses in pydantic. Let's assume we want to set the datetime of the creation time in a dataclass object. We should use field default_factory with custom function rather than setting the datetime_field to function name directly. If frozen is set to True, you can't directly set an attribute in `__post_init__` method. However, it can be integrated via valling `setattr(self, "new_variable_name", "new_variable_value")` if so necessary. Abstract base classes(ABC) and dataclasses can be utilized together. One example is Account, FreeAccount, PremimumAccount example.
 
 ```python
 from dataclasses import dataclass,field
@@ -3225,6 +3225,22 @@ class Helper:
     # The below shouldn't be implemented
     wrong_current_datetime: str = get_current_time()
 
+
+```
+
+```py
+# asdict, astuple usage
+from dataclasses import asdict, astuple, dataclass
+
+
+@dataclass(frozen=True, order=True, kw_only=True, slots=True)
+class User:
+    name: str
+
+user1 = User(name="Ali")
+user2 = User(name="Veli")
+print(asdict(user1))# {'name': 'Ali'}
+print(astuple(user2))# ('Veli',)
 
 ```
 
@@ -4170,7 +4186,7 @@ if __name__ == '__main__':
 
 138) In the constructor of a class, it shouldn't create an instance of another class. The constuctor should be responsible for initizaling first. It is related to dependency injection.
 
-```python
+```py
 class Connector:
     def __init__(self) -> None:
         pass
@@ -4195,9 +4211,9 @@ bmw = Car(car = 'bmw')
 bmw.model = 'X4'
 ```
 
-140) In terms of performance, \__slots__ is 20% faster than regular classes in the operations of deleting, reading and updating the attribute of an object.
+140) In terms of performance, \__slots__ is 20% faster than regular classes in the operations of deleting, reading and updating the attribute of an object. It improves memory usage and speeds up memory access.
 
-```slots_usage.py
+```py
 from dataclasses import dataclass
 
 @dataclass(slots=True)
@@ -6506,6 +6522,13 @@ def get_items(
     limit: Annotated[int, Query(ge=1, le=100)] = 10
 ):
     return {"limit": limit}
+```
+
+323) capitalize vs title method usage.
+
+```py
+print("abc DEF".capitalize())# Abc def
+print("abc DEF".title())# Abc Def
 ```
 
 
