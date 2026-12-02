@@ -6531,6 +6531,17 @@ print("abc DEF".capitalize())# Abc def
 print("abc DEF".title())# Abc Def
 ```
 
+324) Specification design pattern comes from the idea that encapsulates business rules into small specifications. We want to have rules that are reusable and composable. Predicate function is a function that returns True or False. Specification design pattern is about specifying the logic without executing. It is executed later. This design method is garbage.
+
+```py
+
+def predicate_function(x: int) -> bool:
+    if x > 30:
+        return True
+    return False
+
+```
+
 
 # Python Logging
 
