@@ -2055,7 +2055,22 @@ a.append(4)
 b.append(8)
 print(list(c))# [(1, 5), (2, 6), (3, 7), (4, 8)]
 
+# itertools.pairwise example
+import itertools
 
+my_list = [1,4,6]
+
+def without_pairwise(my_list: list) -> None:
+    deltas = []
+    for i in range(len(my_list) -1):
+        deltas.append(my_list[i+1] - my_list[i])
+    return deltas
+
+def with_pairwise(my_list: list) -> None:
+    return [ b- a for a,b in itertools.pairwise(my_list)]
+
+print(without_pairwise(my_list))# [3, 2]
+print(with_pairwise(my_list))# [3, 2]
 ```
 
 52) **requests** library is great for getting information from a website, not to parse it. Beautiful soup is used  to parse html. There is another library called request-html to parse html. In HTTP status codes, 200's are successes and 300's are redirects, 400's are client errors, 500 errors are server errors. [httpbin.org](https://httpbin.org) is web site to test different queries. It is a good idea to set a timeout. **elapsed** measures the time between sending the request and finishing parsing the response headers, not until the full response has been transferred. Requests isn't designed for performance but for simplicity. For each new request, a new connection is being created, which isn't computationally optimized. In order to solve this problem, requests library introduced Connecion Pooling as known as Sessions. Instead of calling via `requests.get` or `requests.post`, create a session object by `session = requests.Session()` and call the methods of this session object via `session.get` or `session.post`. This will reduce the time and make our code more optimized. For more details, click [here](https://requests.readthedocs.io/en/latest/user/advanced/). Requests doesn't support concurrency. [Aiohttp](https://docs.aiohttp.org/en/stable/) library supports concurrency. The drawback of Aiohttp is that it introduces boilerplate code more. Aiohttp can also be used as a web server but it isn't preferred in this way by developers because Fastapi beats Aiohttp in web serving. Httpx is another alternative to requests. Httpx has almost the same API's and methods like requests. Httpx's Client is similar to requests' Session.
@@ -2272,7 +2287,7 @@ print(num1)
 
 59) *sys.path* is the list of directories where python looks modules when we run an import. It firstly lists current directory, then default directories of default modules like itertools or datetimes and lastly looks for third party libraries.
 
-```sys_path.py
+```py
 import sys
 # Adding a folder whose content can be importable from current directory
 sys.path.append('./pytest')
@@ -3146,7 +3161,7 @@ cur.execute("SELECT TOP :top_limit * FROM table where department = :department",
 81) Don't prefer to use singleton and object pool design patterns in Python.
 
 
-82) Dataclasses don't need constructor but needs types of constructor parameters. In VehicleWithDataclass, we didn't create a constructor but specified constructor parameters in class like `name: str`. The decorator of VehicleWithDataclass can be passed with different parameters like frozen & order. **frozen = True** makes the instance unchangable and read only and order provides comparing different instances. **frozen = True** doesn’t protect against mutation of mutable objects inside. Dataclasses don't need dunder str method. Dataclass is data oriented and regular classes are behavior oriented. Dataclasses remove boilerplate codes of regular classes by not defining __repr__ and other methods. There might be any custom value in factory_list parameter of field function. As of Python 3.10, dataclass decorator has a parameter called kw_only and it prevents the code from defining an instance of class via arguments. It is obligatory to use keyword arguments to create a new instance when `kw_only=True`. As of Python 3.10, dataclass decorator has an argument called match_args. Regular classes use \**__dict__** method to access instance variables. As of Python 3.10, dataclass decorator has an argument named slots. When slots = True, we can access the data of dataclass fast compared to \__dict__ method. One of the cons of slots is that they break in the case of multiple inheritance. Dataclasses also support validations via `__post_init__` method, however this is carried out after the creation of the object; not in the phase of creating object. Use -- parameter for primitive type(immutable) attributes such as int, str, tuple in dataclasses.field(default=). Use **default_factory** parameter for mutable attributes such as list, dict, set in dataclasses.field(default_factory=). default and default_factory can't be used together. Pydantic also has `from pydantic.dataclasses import dataclass`. There are some differences between pydantic's dataclasses and `from pydantic import BaseModel`.BaseModel has more features than dataclasses in pydantic. Let's assume we want to set the datetime of the creation time in a dataclass object. We should use field default_factory with custom function rather than setting the datetime_field to function name directly. If frozen is set to True, you can't directly set an attribute in `__post_init__` method. However, it can be integrated via valling `setattr(self, "new_variable_name", "new_variable_value")` if so necessary. Abstract base classes(ABC) and dataclasses can be utilized together. One example is Account, FreeAccount, PremimumAccount example.
+82) Dataclasses don't need constructor but needs types of constructor parameters. In VehicleWithDataclass, we didn't create a constructor but specified constructor parameters in class like `name: str`. The decorator of VehicleWithDataclass can be passed with different parameters like frozen & order. **frozen = True** makes the instance unchangable and read only and order provides comparing different instances. **frozen = True** doesn’t protect against mutation of mutable objects inside. Dataclasses don't need dunder str method. Dataclass is data oriented and regular classes are behavior oriented. Dataclasses remove boilerplate codes of regular classes by not defining __repr__ and other methods. There might be any custom value in factory_list parameter of field function. As of Python 3.10, dataclass decorator has a parameter called kw_only and it prevents the code from defining an instance of class via arguments. It is obligatory to use keyword arguments to create a new instance when `kw_only=True`. As of Python 3.10, dataclass decorator has an argument called match_args. Regular classes use \**__dict__** method to access instance variables. As of Python 3.10, dataclass decorator has an argument named slots. When slots = True, we can access the data of dataclass fast compared to \__dict__ method. One of the cons of slots is that they break in the case of multiple inheritance. Dataclasses also support validations via `__post_init__` method, however this is carried out after the creation of the object; not in the phase of creating object. Use -- parameter for primitive type(immutable) attributes such as int, str, tuple in dataclasses.field(default=). Use **default_factory** parameter for mutable attributes such as list, dict, set in dataclasses.field(default_factory=). default and default_factory can't be used together. Pydantic also has `from pydantic.dataclasses import dataclass`. There are some differences between pydantic's dataclasses and `from pydantic import BaseModel`.BaseModel has more features than dataclasses in pydantic. Let's assume we want to set the datetime of the creation time in a dataclass object. We should use field default_factory with custom function rather than setting the datetime_field to function name directly. If frozen is set to True, you can't directly set an attribute in `__post_init__` method. However, it can be integrated via valling `setattr(self, "new_variable_name", "new_variable_value")` if so necessary. Abstract base classes(ABC) and dataclasses can be utilized together. One example is Account, FreeAccount, PremimumAccount example. `from dataclasses import replace` allows us to modify the specific attribute of an existing object.
 
 ```python
 from dataclasses import dataclass,field
@@ -3241,6 +3256,22 @@ user1 = User(name="Ali")
 user2 = User(name="Veli")
 print(asdict(user1))# {'name': 'Ali'}
 print(astuple(user2))# ('Veli',)
+
+```
+
+```py
+from dataclasses import dataclass, replace
+
+
+@dataclass
+class Person:
+    name: str
+    age: int
+
+person1 = Person(name="p1", age=17)
+person2 = replace(person1,name="p2")
+print(person1)# Person(name='p1', age=17)
+print(person2)# Person(name='p2', age=17)
 
 ```
 
@@ -3623,7 +3654,7 @@ print(3 <= 4 <= 5 and 7 > 6 > 5)  # True
 print(3 <= 4 <= 5 and 7 > 4 > 4)  # False
 ```
 
-107) Protocol is an alternative to Abstract Base Classes(ABC). It is available in Python as of version 3.8 . We don't have to inherit it to use it and we don't have to type abstractmethod as a decorator for each method of abstract class. We can even use inheritance relationship with Protocol. Protocol is more similar to Interfaces in other languages. If Inheritance is going to be kept, prefer to use ABC. Otherwise, use Protocol if you don't have Inheritance relationship. Protocol is more convenient to Python's Duck Typing rather than ABC. Protocols rely on structural typing and ABC relies on nomial typing. Protocol defines the interface that is expected in a part of the program that refers to it. Protocol is more suitable to duck typing rater than ABC. Use `...`(3 dots) instead of pass in the method of class which is inheriting from Protocol. Using Protocols instead of ABC reduces coupling because there is no inheritance relationship in Protocols. Protocols is much more natural rather ABC. Protocols are really useful if we want to connect different libraries together and still be able to reduce coupling. If the codebase is huge, prefer ABC over Protocol.
+107) Protocol is an alternative to Abstract Base Classes(ABC). It is available in Python as of version 3.8 . We don't have to inherit it to use it and we don't have to type abstractmethod as a decorator for each method of abstract class. We can even use inheritance relationship with Protocol. Protocol is more similar to Interfaces in other languages. If Inheritance is going to be kept, prefer to use ABC. Otherwise, use Protocol if you don't have Inheritance relationship. Protocol is more convenient to Python's Duck Typing rather than ABC. Protocols rely on structural typing and ABC relies on nomial typing. Protocol defines the interface that is expected in a part of the program that refers to it. Protocol is more suitable to duck typing rater than ABC. Use `...`(3 dots) instead of pass in the method of class which is inheriting from Protocol. Using Protocols instead of ABC reduces coupling because there is no inheritance relationship in Protocols. Protocols is much more natural rather ABC. Protocols are really useful if we want to connect different libraries together and still be able to reduce coupling. If the codebase is huge, prefer ABC over Protocol. Protocol allows to specify a contract of what an object is supposed to be like. Protocol is super useful for plugin systems, test fakes, dependency inversion and strategy pattern.
 
 ```protocol_usage.py
 from typing import Protocol
@@ -4378,8 +4409,21 @@ print(f"current working directory = {Path.cwd()}")#current working directory = /
 new_folder.rmdir()
 
 # Rename all files under a folder
-for file in Path(folder_name).glob("*.jpeg"):
+for file in Path(folder_name).glob(".jpeg"):
     file.rename(file.with_suffix(".jpg"))
+
+# To list all json files in a folder
+
+for file in Path(folder_name).glob("*.json"):
+    print(file)
+
+# stem attribute
+
+from pathlib import Path
+
+abc = Path("README.md")
+
+print(abc.stem)# README
 
 ```
 
@@ -4500,7 +4544,7 @@ print(calculate_sum(5,4))# prompting error
 
 165) We can use Protocol and its affiliated methods with property.
 
-```property_with_protocol.py
+```py
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -6539,6 +6583,32 @@ def predicate_function(x: int) -> bool:
     if x > 30:
         return True
     return False
+
+```
+
+325) `from contextlib import suppress` can be used instead of try except error handling. It can be used in tear down steps, optional files, retries etc.
+
+```py
+
+from contextlib import suppress
+
+my_dict = {"a": 1}
+
+def try_except_function(key_value: str):
+    try:
+        print(my_dict[key_value])
+    except:
+        pass
+
+def suppress_function(key_value: str):
+    with suppress(KeyError):
+        print(my_dict[key_value])
+
+try_except_function(key_value="a")#1
+try_except_function(key_value="b")
+print("==")
+suppress_function(key_value="a")# 1
+suppress_function(key_value="b")
 
 ```
 
