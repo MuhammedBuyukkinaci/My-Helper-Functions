@@ -3329,7 +3329,7 @@ child.printer()
 
 88) While defining an class, we may want an attribute to be optional and its default value is set to None. In this situation, **Optional** from typing module can be useful to indicate that attribute is a type of a data type and it is optional. `Any` can be imported from typing via `from typing import Any`. `Any` can be useful like `List[Any]` if we don't know the type of variable in a list.
 
-```
+```py
 from typing import Optional
 from dataclasses import dataclass
 
@@ -3346,7 +3346,7 @@ deniz = Person(25,"Deniz")
 print(deniz.age,deniz.name,deniz.gender)
 ```
 
-```any_usage.py
+```py
 from typing import List,Any
 a: List[List[Any]] = [[1,2,3],['a','b','c']]
 print(a)#[[1, 2, 3], ['a', 'b', 'c']]
@@ -3656,7 +3656,7 @@ print(3 <= 4 <= 5 and 7 > 4 > 4)  # False
 
 107) Protocol is an alternative to Abstract Base Classes(ABC). It is available in Python as of version 3.8 . We don't have to inherit it to use it and we don't have to type abstractmethod as a decorator for each method of abstract class. We can even use inheritance relationship with Protocol. Protocol is more similar to Interfaces in other languages. If Inheritance is going to be kept, prefer to use ABC. Otherwise, use Protocol if you don't have Inheritance relationship. Protocol is more convenient to Python's Duck Typing rather than ABC. Protocols rely on structural typing and ABC relies on nomial typing. Protocol defines the interface that is expected in a part of the program that refers to it. Protocol is more suitable to duck typing rater than ABC. Use `...`(3 dots) instead of pass in the method of class which is inheriting from Protocol. Using Protocols instead of ABC reduces coupling because there is no inheritance relationship in Protocols. Protocols is much more natural rather ABC. Protocols are really useful if we want to connect different libraries together and still be able to reduce coupling. If the codebase is huge, prefer ABC over Protocol. Protocol allows to specify a contract of what an object is supposed to be like. Protocol is super useful for plugin systems, test fakes, dependency inversion and strategy pattern.
 
-```protocol_usage.py
+```py
 from typing import Protocol
 from typing import Callable, List
 
@@ -4741,7 +4741,7 @@ print(timeit.timeit(second_code,setup))# 0.6562269149981148
 
 176) `...` is Ellipsis. Ellipsis is a special word equal to `...`. It is working like a placeholder for expressions and statement. It works the same way as *pass*. It is used in numpy for indexing. It can be used in type hints with `from typing import Tuple`. Ellipsis means any set of arguments can fit there.
 
-```ellipsis.py
+```py
 from typing import List, Tuple
 
 
@@ -4782,7 +4782,7 @@ print(timeit.timeit(second_code,setup,number=100))# 0.01121905699983472
 
 180) Usage of mypy with **typing.overload**. **typing.overload** can be used for type checking in mypy.
 
-```t.py
+```py
 from typing import Union, overload
 
 
@@ -6610,6 +6610,39 @@ print("==")
 suppress_function(key_value="a")# 1
 suppress_function(key_value="b")
 
+```
+
+326) Fluent Interface Pattern is a style that the methods return self. It increases readability. It looks like flow. It is a good fit when you have sequence of operations and the order matters. ORM Query builder like SQL Alchemy, matplotlib plot generation are the fiels where Fluent Interface Pattern is used. It is similar to Builder design pattern. However, the intent is different. Builder is about constructing some complex objects in a controlled manner. Fluent design pattern is about making an API seem sequence of actions.
+
+```py
+from typing import Self
+
+
+class FluentInterface:
+    def __init__(self) -> None:
+        self.my_list = []
+
+    def add_to_list(self, element: int) -> Self:
+        self.my_list.append(element)
+        return self
+
+    def remove_from_list(self, element: int) -> Self:
+        self.my_list.remove(element)
+        return self
+
+    def duplicate_list(self) -> Self:
+        self.my_list = self.my_list + self.my_list
+        return self
+
+fluent_interface = FluentInterface()
+fluent_interface\
+    .add_to_list(3)\
+    .add_to_list(4)\
+    .add_to_list(5)\
+    .remove_from_list(5)\
+    .duplicate_list()
+
+print(fluent_interface.my_list)# [3, 4, 3, 4]
 ```
 
 
