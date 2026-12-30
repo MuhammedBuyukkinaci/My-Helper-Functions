@@ -4601,7 +4601,7 @@ incrementor(100)#200,
 decrementor(100)#0
 ```
 
-168) Separate commands from query(CQS, [Command-Query Separation](https://en.wikipedia.org/wiki/Command%E2%80%93query_separation)) is an imperative computer programming. It states that every method should either be a command that performs an action, or a query that returns data to the caller, but not both.
+168) Separate commands from query(CQS, [Command Query Separation](https://en.wikipedia.org/wiki/Command%E2%80%93query_separation)) is an imperative computer programming. It states that every method should either be a command that performs an action, or a query that returns data to the caller, but not both.
 
 ```cqs.py
 from dataclasses import dataclass
@@ -6644,6 +6644,15 @@ fluent_interface\
 
 print(fluent_interface.my_list)# [3, 4, 3, 4]
 ```
+
+327) CQRS means Command Query Responsibility Segregation. It shouldn't be used with low sized or middle sized applicationss. When things go complex, CQRS might be handy. It is about separating modification(Command) from retrieval(Query). In Mongo DB, there are 2 collections as COMMAND collection(table's correspondence in RDBMS) and QUERY collection. Update, insert and delete operations modify COMMAND collections. Then, QUERY collection is updated asynchronously later through events. This later update makes READ side consistent. It is useful when reads and writes have different needs. The drawbacks of CQRS is that it adds complexity, more infrastructure, harder debugging etc. It is used among e-commerce, real estate listing, job listing and banking a lot. Kafka can be used to carry out syncronous operation. Due to CQRS, the preview of a content might later get updated.
+
+- Write flow:
+Write Request -> Validation -> Write DB Modification -> Send event to Kafka -> Kafka Consumer -> READ DB Modification -> READ DB Retrieval
+
+- Read flow:
+Read Request -> Read DB Retrieval -> Response
+
 
 
 # Python Logging
